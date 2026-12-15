@@ -19,8 +19,9 @@ INSERT INTO cliente (tipo_pessoa, documento, nome_razao_social, cnh, telefone, e
 ('PF', '12345678901', 'Ana Paula Souza', '01234567890', '(11) 99999-1111', 'ana.souza@email.com'),
 ('PJ', '12345678000199', 'Tech Solutions Ltda', NULL, '(11) 98888-2222', 'contato@techsolutions.com.br');
 
+-- O Polo está na Filial Aeroporto (2) porque foi devolvido lá na locação 1
 INSERT INTO veiculo (placa, chassi, modelo, cor, ano, status, id_marca, id_categoria, id_filial_atual) VALUES
-('ABC1D23', '9BWZZZ377VT004251', 'Polo Track', 'Branco', 2024, 'DISPONIVEL', 1, 1, 1),
+('ABC1D23', '9BWZZZ377VT004251', 'Polo Track', 'Branco', 2024, 'DISPONIVEL', 1, 1, 2),
 ('DEF4G56', '9BRB33BE1P2000123', 'Corolla XEi', 'Prata', 2025, 'ALUGADO', 2, 2, 1),
 ('HIJ7K89', '988611123PK009876', 'Compass', 'Preto', 2025, 'DISPONIVEL', 3, 3, 2);
 

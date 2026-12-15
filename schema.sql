@@ -1,5 +1,13 @@
 -- Criação das tabelas da locadora de veículos
 
+-- Remove as tabelas caso já existam, para o script poder ser executado novamente
+DROP TABLE IF EXISTS locacao;
+DROP TABLE IF EXISTS veiculo;
+DROP TABLE IF EXISTS cliente;
+DROP TABLE IF EXISTS filial;
+DROP TABLE IF EXISTS categoria;
+DROP TABLE IF EXISTS marca;
+
 CREATE TABLE marca (
     id_marca SERIAL PRIMARY KEY,
     nome_marca VARCHAR(50) NOT NULL UNIQUE
@@ -8,7 +16,7 @@ CREATE TABLE marca (
 CREATE TABLE categoria (
     id_categoria SERIAL PRIMARY KEY,
     nome_categoria VARCHAR(30) NOT NULL UNIQUE,
-    valor_diaria DECIMAL(10,2) NOT NULL
+    valor_diaria DECIMAL(10,2) NOT NULL CHECK (valor_diaria > 0)
 );
 
 CREATE TABLE filial (
@@ -37,7 +45,8 @@ CREATE TABLE veiculo (
     modelo VARCHAR(60) NOT NULL,
     cor VARCHAR(30) NOT NULL,
     ano INT NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'DISPONIVEL',
+    status VARCHAR(20) NOT NULL DEFAULT 'DISPONIVEL'
+        CHECK (status IN ('DISPONIVEL', 'ALUGADO', 'MANUTENCAO')),
     id_marca INT NOT NULL REFERENCES marca(id_marca),
     id_categoria INT NOT NULL REFERENCES categoria(id_categoria),
     id_filial_atual INT NOT NULL REFERENCES filial(id_filial)
@@ -50,11 +59,15 @@ CREATE TABLE locacao (
     data_real_devolucao TIMESTAMP,
     km_inicial INT NOT NULL,
     km_final INT,
-    taxa_retorno DECIMAL(10,2) DEFAULT 0,
+    taxa_retorno DECIMAL(10,2) NOT NULL DEFAULT 0,
     valor_total DECIMAL(10,2),
-    status_locacao VARCHAR(20) NOT NULL DEFAULT 'ATIVA',
+    status_locacao VARCHAR(20) NOT NULL DEFAULT 'ATIVA'
+        CHECK (status_locacao IN ('ATIVA', 'FINALIZADA', 'CANCELADA')),
     id_cliente INT NOT NULL REFERENCES cliente(id_cliente),
     id_veiculo INT NOT NULL REFERENCES veiculo(id_veiculo),
     id_filial_retirada INT NOT NULL REFERENCES filial(id_filial),
-    id_filial_devolucao INT REFERENCES filial(id_filial)
+    id_filial_devolucao INT REFERENCES filial(id_filial),
+    CHECK (data_prevista_devolucao >= data_retirada),
+    CHECK (data_real_devolucao >= data_retirada),
+    CHECK (km_final >= km_inicial)
 );
